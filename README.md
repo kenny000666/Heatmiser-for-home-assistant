@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-only
 -->
 
-![GitHub release](https://img.shields.io/github/v/release/MindrustUK/Heatmiser-for-home-assistant) ![Integration Installs](https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=integration%20usage&suffix=%20installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.heatmiserneo.total) [![Downloads for latest release](https://img.shields.io/github/downloads/MindrustUK/Heatmiser-for-home-assistant/latest/total.svg)](https://github.com/MindrustUK/Heatmiser-for-home-assistant/releases/latest) [![Community Forum](https://img.shields.io/badge/community-forum-brightgreen.svg)](https://community.home-assistant.io/t/heatmiser-neo-hub-support-ugly-and-work-in-progress)
+![GitHub release](https://img.shields.io/github/v/release/kenny000666/Heatmiser-for-home-assistant) ![Integration Installs](https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=integration%20usage&suffix=%20installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.heatmiserneo.total) [![Downloads for latest release](https://img.shields.io/github/downloads/kenny000666/Heatmiser-for-home-assistant/latest/total.svg)](https://github.com/kenny000666/Heatmiser-for-home-assistant/releases/latest) [![Community Forum](https://img.shields.io/badge/community-forum-brightgreen.svg)](https://community.home-assistant.io/t/heatmiser-neo-hub-support-ugly-and-work-in-progress)
 
-[![Validate with hassfest](https://github.com/MindrustUK/Heatmiser-for-home-assistant/actions/workflows/validate-hassfest.yaml/badge.svg)](https://github.com/MindrustUK/Heatmiser-for-home-assistant/actions/workflows/validate-hassfest.yaml) [![HACS Validate](https://github.com/MindrustUK/Heatmiser-for-home-assistant/actions/workflows/validate-hacs.yaml/badge.svg)](https://github.com/MindrustUK/Heatmiser-for-home-assistant/actions/workflows/validate-hacs.yaml) [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://www.hacs.xyz/)
+[![Validate with hassfest](https://github.com/kenny000666/Heatmiser-for-home-assistant/actions/workflows/validate-hassfest.yaml/badge.svg)](https://github.com/kenny000666/Heatmiser-for-home-assistant/actions/workflows/validate-hassfest.yaml) [![HACS Validate](https://github.com/kenny000666/Heatmiser-for-home-assistant/actions/workflows/validate-hacs.yaml/badge.svg)](https://github.com/kenny000666/Heatmiser-for-home-assistant/actions/workflows/validate-hacs.yaml) [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://www.hacs.xyz/)
 
 # Heatmiser-for-home-assistant
 
@@ -13,11 +13,11 @@ This is a work in progress for adding Heatmiser Neo-hub support to Home Assistan
 
 # Documentation
 
-Full documentation is available here - [Heatmiser for Home Assistant](https://mindrustuk.github.io/Heatmiser-for-home-assistant/)
+Full documentation is available here - [Heatmiser for Home Assistant](https://kenny000666.github.io/Heatmiser-for-home-assistant/)
 
 ## Change log
 
-[Change Log](https://github.com/MindrustUK/Heatmiser-for-home-assistant/blob/dev/docs/changelog.md)
+[Change Log](https://github.com/kenny000666/Heatmiser-for-home-assistant/blob/dev/docs/changelog.md)
 
 # Known issues - Read me first!
 
