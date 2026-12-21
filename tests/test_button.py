@@ -5,7 +5,7 @@ from collections.abc import Awaitable, Callable
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from custom_components.heatmiserneo.coordinator import HeatmiserNeoData
+from custom_components.heatmiser_neo_test.coordinator import HeatmiserNeoData
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
@@ -22,8 +22,8 @@ async def test_button_entities(
 ) -> None:
     """Test button entities for the Kitchen and Hot Water zones."""
     with (
-        patch("custom_components.heatmiserneo.NeoHub", return_value=mock_hub),
-        patch("custom_components.heatmiserneo.PLATFORMS", [Platform.BUTTON]),
+        patch("custom_components.heatmiser_neo_test.NeoHub", return_value=mock_hub),
+        patch("custom_components.heatmiser_neo_test.PLATFORMS", [Platform.BUTTON]),
     ):
         assert await hass.config_entries.async_setup(config_entry.entry_id)
         await hass.async_block_till_done()

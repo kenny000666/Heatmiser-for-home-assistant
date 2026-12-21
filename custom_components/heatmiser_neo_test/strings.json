@@ -138,7 +138,7 @@
   },
   "entity": {
     "climate": {
-      "heatmiserneo": {
+      "heatmiser_neo_test": {
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -275,8 +275,8 @@
       "description": "Sets the hub to away or holiday",
       "fields": {
         "config_entry_id": {
-          "name": "[%key:component::heatmiserneo::common::config_entry_name%]",
-          "description": "[%key:component::heatmiserneo::common::config_entry_description%]"
+          "name": "[%key:component::heatmiser_neo_test::common::config_entry_name%]",
+          "description": "[%key:component::heatmiser_neo_test::common::config_entry_description%]"
         },
         "away": {
           "name": "Away State",
@@ -293,8 +293,8 @@
       "description": "Creates or update a profile for weekdays and weekends",
       "fields": {
         "config_entry_id": {
-          "description": "[%key:component::heatmiserneo::common::config_entry_description%]",
-          "name": "[%key:component::heatmiserneo::common::config_entry_name%]"
+          "description": "[%key:component::heatmiser_neo_test::common::config_entry_description%]",
+          "name": "[%key:component::heatmiser_neo_test::common::config_entry_name%]"
         }
       },
       "sections": {
@@ -311,8 +311,8 @@
       "description": "Creates or update a profile for each day of the week",
       "fields": {
         "config_entry_id": {
-          "description": "[%key:component::heatmiserneo::common::config_entry_description%]",
-          "name": "[%key:component::heatmiserneo::common::config_entry_name%]"
+          "description": "[%key:component::heatmiser_neo_test::common::config_entry_description%]",
+          "name": "[%key:component::heatmiser_neo_test::common::config_entry_name%]"
         }
       },
       "sections": {
@@ -344,8 +344,8 @@
       "description": "Creates or update a timer profile for weekdays and weekends",
       "fields": {
         "config_entry_id": {
-          "description": "[%key:component::heatmiserneo::common::config_entry_description%]",
-          "name": "[%key:component::heatmiserneo::common::config_entry_name%]"
+          "description": "[%key:component::heatmiser_neo_test::common::config_entry_description%]",
+          "name": "[%key:component::heatmiser_neo_test::common::config_entry_name%]"
         }
       },
       "sections": {
@@ -362,8 +362,8 @@
       "description": "Creates or update a timer profile for each day of the week",
       "fields": {
         "config_entry_id": {
-          "description": "[%key:component::heatmiserneo::common::config_entry_description%]",
-          "name": "[%key:component::heatmiserneo::common::config_entry_name%]"
+          "description": "[%key:component::heatmiser_neo_test::common::config_entry_description%]",
+          "name": "[%key:component::heatmiser_neo_test::common::config_entry_name%]"
         }
       },
       "sections": {

@@ -19,7 +19,7 @@ Open HACS and go to the Settings tab
 
 ![CustomIntegration](/images/installation_1.png)
 
-Add "https://github.com/MindrustUK/Heatmiser-for-home-assistant" as a repository as an "Integration" type, note you need to include the quote marks around the repository name.
+Add "https://github.com/kenny000666/Heatmiser-for-home-assistant" as a repository as an "Integration" type, note you need to include the quote marks around the repository name.
 Go to the Integrations tab
 Search for "Heatmiser Neo Integration", (it will probably be at the bottom!) select and install
 
@@ -75,9 +75,9 @@ Install and configure SSH server from the "Add-on store". Once you have shell ru
 ```
 mkdir -p /config/custom_components
 cd /tmp/
-git clone https://github.com/MindrustUK/Heatmiser-for-home-assistant /tmp/heatmiserneo
-mv /tmp/heatmiserneo/custom_components/heatmiserneo /config/custom_components/
-rm -rf /tmp/heatmiserneo/
+git clone https://github.com/kenny000666/Heatmiser-for-home-assistant /tmp/heatmiser_neo_test
+mv /tmp/heatmiser_neo_test/custom_components/heatmiser_neo_test /config/custom_components/
+rm -rf /tmp/heatmiser_neo_test/
 ```
 
 Restart Home Assistant and setup the integration.
@@ -89,7 +89,7 @@ Install and configure Samba Share from the "Add-on store". Change directory to c
 ```
 Create a network drive pointing at your Home Assistant config directory.
 If there is not a sub-directory in this drive called custom_components create it.
-Now create a subdirectory under custom_components called heatmiserneo.
+Now create a subdirectory under custom_components called heatmiser_neo_test.
 Download all the files from the Heatmiser-for-home-assistant Github repository.
-Copy and paste all those files into the new Home Assistant heatmiserneo sub-directory.
+Copy and paste all those files into the new Home Assistant heatmiser_neo_test sub-directory.
 ```

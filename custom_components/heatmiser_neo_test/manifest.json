@@ -1,5 +1,5 @@
 {
-  "domain": "heatmiserneo",
+  "domain": "heatmiser_neo_test",
   "name": "Heatmiser Neo Climate",
   "categories": ["climate.thermostats_heating", "plugs_switches"],
   "codeowners": ["@MindrustUK", "@ocrease"],

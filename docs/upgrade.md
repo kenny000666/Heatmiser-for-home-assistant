@@ -15,8 +15,8 @@ This is a major upgrade with a lot of changes. The recommendation is to delete a
 
 - Entity naming has been cleaned up (entity ids might have changed)
 - Various controls for the Hold service have been removed (most of these didn't work properly)
-  - For thermostats, you can now use the Boost preset (which boosts the set temperature by 2 degrees for 30 minutes), or you can use the `heatmiserneo.hold_on` service to set a custom duration and temperature
-  - For timers, you can use the new mode selector and set to Override On or Override Off (which holds the state for 30 minutes). You can use the `heatmiserneo.timer_hold_on` to set a custom duration
+  - For thermostats, you can now use the Boost preset (which boosts the set temperature by 2 degrees for 30 minutes), or you can use the `heatmiser_neo_test.hold_on` service to set a custom duration and temperature
+  - For timers, you can use the new mode selector and set to Override On or Override Off (which holds the state for 30 minutes). You can use the `heatmiser_neo_test.timer_hold_on` to set a custom duration
 
 ## PRs included
 

@@ -4,8 +4,8 @@
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
-from custom_components.heatmiserneo.const import DOMAIN
-from custom_components.heatmiserneo.coordinator import HeatmiserNeoCoordinator
+from custom_components.heatmiser_neo_test.const import DOMAIN
+from custom_components.heatmiser_neo_test.coordinator import HeatmiserNeoCoordinator
 from neohubapi.neohub import ATTR_DEVICES, ATTR_SYSTEM
 from pytest_homeassistant.common import MockConfigEntry
 

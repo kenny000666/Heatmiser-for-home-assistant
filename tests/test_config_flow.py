@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-only
-"""Test the heatmiserneo config flow."""
+"""Test the heatmiser_neo_test config flow."""
 
 import asyncio
 from ipaddress import ip_address
 from types import SimpleNamespace
 from unittest.mock import ANY, AsyncMock, patch
 
-from custom_components.heatmiserneo.const import (
+from custom_components.heatmiser_neo_test.const import (
     CONF_CONN_METHOD_LEGACY,
     CONF_CONN_METHOD_WEBSOCKET,
     CONF_DEFAULTS,
@@ -28,7 +28,7 @@ from custom_components.heatmiserneo.const import (
     AvailableMode,
     GlobalSystemType,
 )
-from custom_components.heatmiserneo.coordinator import (
+from custom_components.heatmiser_neo_test.coordinator import (
     HeatmiserNeoCoordinator,
     HeatmiserNeoData,
 )
@@ -146,9 +146,9 @@ async def test_create_manual_legacy(
 
     # Mock the NeoHub to simulate successful connection
     with (
-        patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub_class,
+        patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub_class,
         patch(
-            "custom_components.heatmiserneo.async_setup_entry", return_value=None
+            "custom_components.heatmiser_neo_test.async_setup_entry", return_value=None
         ) as mock_setup_entry,
     ):
         mock_hub_instance = mock_neohub_class.return_value
@@ -202,9 +202,9 @@ async def test_create_manual_websocket(
 
     # Mock the NeoHub to simulate successful connection
     with (
-        patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub_class,
+        patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub_class,
         patch(
-            "custom_components.heatmiserneo.async_setup_entry", return_value=None
+            "custom_components.heatmiser_neo_test.async_setup_entry", return_value=None
         ) as mock_setup_entry,
     ):
         mock_hub_instance = mock_neohub_class.return_value
@@ -236,7 +236,7 @@ async def test_zeroconf_discovery(
     """Test zeroconf discovery."""
     with (
         patch(
-            "custom_components.heatmiserneo.config_flow.async_discover_device",
+            "custom_components.heatmiser_neo_test.config_flow.async_discover_device",
             AsyncMock(
                 return_value=SimpleNamespace(
                     mac_address=INTEGRATION_DISCOVERY["mac_address"]
@@ -263,9 +263,9 @@ async def test_zeroconf_discovery(
 
     # Mock the NeoHub to simulate successful connection
     with (
-        patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub_class,
+        patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub_class,
         patch(
-            "custom_components.heatmiserneo.async_setup_entry", return_value=None
+            "custom_components.heatmiser_neo_test.async_setup_entry", return_value=None
         ) as mock_setup_entry,
     ):
         mock_hub_instance = mock_neohub_class.return_value
@@ -301,7 +301,7 @@ async def test_zeroconf_discovery_connect_mismatch(
     """Test zeroconf discovery."""
     with (
         patch(
-            "custom_components.heatmiserneo.config_flow.async_discover_device",
+            "custom_components.heatmiser_neo_test.config_flow.async_discover_device",
             AsyncMock(
                 return_value=SimpleNamespace(
                     mac_address=INTEGRATION_DISCOVERY["mac_address"]
@@ -328,7 +328,7 @@ async def test_zeroconf_discovery_connect_mismatch(
 
     # Mock the NeoHub to simulate successful connection
     with (
-        patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub_class,
+        patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub_class,
     ):
         mock_hub_instance = mock_neohub_class.return_value
         mock_hub_instance.firmware = AsyncMock(
@@ -363,9 +363,9 @@ async def test_integration_discovery_using_legacy(
 
     # Mock the NeoHub to simulate successful connection
     with (
-        patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub_class,
+        patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub_class,
         patch(
-            "custom_components.heatmiserneo.async_setup_entry", return_value=None
+            "custom_components.heatmiser_neo_test.async_setup_entry", return_value=None
         ) as mock_setup_entry,
     ):
         mock_hub_instance = mock_neohub_class.return_value
@@ -427,12 +427,12 @@ async def test_auto_connect(
 
     with (
         patch(
-            "custom_components.heatmiserneo.config_flow.async_discover_device_connection_details",
+            "custom_components.heatmiser_neo_test.config_flow.async_discover_device_connection_details",
             side_effect=wait_for_discovery,
         ),
-        patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub,
+        patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub,
         patch(
-            "custom_components.heatmiserneo.async_setup_entry", return_value=None
+            "custom_components.heatmiser_neo_test.async_setup_entry", return_value=None
         ) as mock_setup_entry,
     ):
         mock_hub = mock_neohub.return_value
@@ -478,7 +478,7 @@ async def test_auto_connect_without_device_aborts(
 ) -> None:
     """Test auto-connect aborts when no device is found."""
     with patch(
-        "custom_components.heatmiserneo.config_flow.async_discover_device_connection_details",
+        "custom_components.heatmiser_neo_test.config_flow.async_discover_device_connection_details",
         AsyncMock(return_value=None),
     ):
         menu = await hass.config_entries.flow.async_init(
@@ -503,7 +503,7 @@ async def test_auto_connect_waits_for_discovery(
         await discovery_complete.wait()
 
     with patch(
-        "custom_components.heatmiserneo.config_flow.async_discover_device_connection_details",
+        "custom_components.heatmiser_neo_test.config_flow.async_discover_device_connection_details",
         side_effect=wait_for_discovery,
     ):
         menu = await hass.config_entries.flow.async_init(
@@ -540,7 +540,7 @@ async def test_auto_connect_aborts_when_mac_does_not_match_discovery(
     )
     with (
         patch(
-            "custom_components.heatmiserneo.config_flow.async_discover_device",
+            "custom_components.heatmiser_neo_test.config_flow.async_discover_device",
             AsyncMock(
                 return_value=SimpleNamespace(
                     mac_address=INTEGRATION_DISCOVERY["mac_address"]
@@ -548,7 +548,7 @@ async def test_auto_connect_aborts_when_mac_does_not_match_discovery(
             ),
         ),
         patch(
-            "custom_components.heatmiserneo.config_flow.async_discover_device_connection_details",
+            "custom_components.heatmiser_neo_test.config_flow.async_discover_device_connection_details",
             AsyncMock(return_value=connect_details),
         ),
     ):
@@ -571,7 +571,7 @@ async def test_hubseek_aborts_when_no_devices_are_discovered(
 ) -> None:
     """Test Hubseek aborts when it finds no devices."""
     with patch(
-        "custom_components.heatmiserneo.config_flow.async_discover_devices",
+        "custom_components.heatmiser_neo_test.config_flow.async_discover_devices",
         AsyncMock(return_value=[]),
     ):
         menu = await hass.config_entries.flow.async_init(
@@ -597,7 +597,7 @@ async def test_hubseek_aborts_when_only_configured_devices_are_discovered(
         data={"host": device.ip_address, "port": 4242},
     ).add_to_hass(hass)
     with patch(
-        "custom_components.heatmiserneo.config_flow.async_discover_devices",
+        "custom_components.heatmiser_neo_test.config_flow.async_discover_devices",
         AsyncMock(return_value=[device]),
     ):
         menu = await hass.config_entries.flow.async_init(
@@ -618,7 +618,7 @@ async def test_hubseek_selects_discovered_device(
     """Test selecting a discovered device opens connection-method selection."""
     device = NeoHubDetails("aa:bb:cc:dd:ee:ff", "192.168.1.50")
     with patch(
-        "custom_components.heatmiserneo.config_flow.async_discover_devices",
+        "custom_components.heatmiser_neo_test.config_flow.async_discover_devices",
         AsyncMock(return_value=[device]),
     ):
         menu = await hass.config_entries.flow.async_init(
@@ -649,7 +649,7 @@ async def test_manual_connection_aborts_duplicate_unique_id(
         unique_id=f"{host}:4242",
         data={"host": host, "port": 4242},
     ).add_to_hass(hass)
-    with patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub:
+    with patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub:
         menu = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": SOURCE_USER}
         )
@@ -680,7 +680,7 @@ async def test_manual_connection_aborts_duplicate_host(
         unique_id="another-device",
         data={"host": host, "port": 4242},
     ).add_to_hass(hass)
-    with patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub:
+    with patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub:
         mock_hub = mock_neohub.return_value
         mock_hub.firmware = AsyncMock(return_value=None)
         mock_hub.mac_address = None
@@ -720,7 +720,7 @@ async def test_integration_discovery_updates_existing_entry(
     entry.add_to_hass(hass)
     with (
         patch(
-            "custom_components.heatmiserneo.config_flow.async_update_entry_from_discovery",
+            "custom_components.heatmiser_neo_test.config_flow.async_update_entry_from_discovery",
             return_value=entry_updated,
         ) as mock_update,
         patch.object(hass.config_entries, "async_schedule_reload") as mock_reload,
@@ -775,7 +775,7 @@ async def test_zeroconf_discovery_falls_back_to_property_mac(
         properties={"id": "00:11:22:33:44:55"},
     )
     with patch(
-        "custom_components.heatmiserneo.config_flow.async_discover_device",
+        "custom_components.heatmiser_neo_test.config_flow.async_discover_device",
         AsyncMock(return_value=None),
     ):
         result = await hass.config_entries.flow.async_init(
@@ -856,7 +856,7 @@ async def test_pairing_starts_device_join(
 
     fake_asyncio.sleep.side_effect = wait_for_join
     with (
-        patch("custom_components.heatmiserneo.config_flow.asyncio", fake_asyncio),
+        patch("custom_components.heatmiser_neo_test.config_flow.asyncio", fake_asyncio),
         patch.object(
             hass.config_entries, "async_schedule_reload"
         ) as mock_schedule_reload,
@@ -911,7 +911,7 @@ async def test_pairing_starts_repeater_join(
         )
 
     fake_asyncio.sleep.side_effect = wait_for_join
-    with patch("custom_components.heatmiserneo.config_flow.asyncio", fake_asyncio):
+    with patch("custom_components.heatmiser_neo_test.config_flow.asyncio", fake_asyncio):
         menu = await hass.config_entries.options.async_init(config_entry.entry_id)
         advanced = await hass.config_entries.options.async_configure(
             menu["flow_id"], {"next_step_id": "choose_advanced"}
@@ -937,7 +937,7 @@ async def test_pairing_starts_repeater_join(
 async def test_options_flow(hass: HomeAssistant, config_entry: ConfigEntry) -> None:
     """Test options flow."""
     with (
-        patch("custom_components.heatmiserneo.config_flow.NeoHub") as mock_neohub,
+        patch("custom_components.heatmiser_neo_test.config_flow.NeoHub") as mock_neohub,
         patch("neohubapi.neostat.NeoStat") as mock_device,
     ):
         mock_neohub.get_all_live_data = AsyncMock(

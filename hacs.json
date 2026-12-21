@@ -3,6 +3,6 @@
   "homeassistant": "2026.11.0",
   "render_readme": true,
   "zip_release": true,
-  "filename": "heatmiserneo.zip",
+  "filename": "heatmiser_neo_test.zip",
   "hide_default_branch": true
 }

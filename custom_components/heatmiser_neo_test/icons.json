@@ -1,7 +1,7 @@
 {
   "entity": {
     "climate": {
-      "heatmiserneo": {
+      "heatmiser_neo_test": {
         "state_attributes": {
           "preset_mode": {
             "state": {
