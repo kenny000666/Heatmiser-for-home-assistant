@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import AsyncMock
 
-from custom_components.heatmiserneo.const import (
+from custom_components.heatmiser_neo_test.const import (
     CONF_DEFAULTS,
     CONF_HVAC_MODES,
     CONF_STAT_HOLD_DURATION,

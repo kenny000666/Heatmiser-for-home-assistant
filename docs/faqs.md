@@ -80,7 +80,7 @@ listening terminal.
     steps above to check the logs again.
 - Remove the existing installation and re-install: To ensure total removal of the _Heatmiser Neo Climate_ integration
   using Home Assistant terminal (Provided by the addon "Terminal & SSH") issue the following command;
-  `rm -rf /config/custom_components/heatmiserneo` restart Home Assistant and install from fresh.
+  `rm -rf /config/custom_components/heatmiser_neo_test` restart Home Assistant and install from fresh.
 
 ## Bug Reporting and asking for help:
 
