@@ -7,7 +7,7 @@ nav_order: 7
 
 ## Hold
 
-You can apply a hold using the `heatmiserneo.hold_on` service. This can be used to target an entity, device or area and also accepts the following parameters:
+You can apply a hold using the `heatmiser_neo_test.hold_on` service. This can be used to target an entity, device or area and also accepts the following parameters:
 
 - `hold_duration` - how long to hold the specified temperature. This is given in Home Assistant duration format (hh:mm e.g. `hold_duration: 01:30`) and can go up to 99:59.
 - `hold_temperature` - sets the temperature to hold. Specified as an integer (e.g. `hold_temperature: 20`).
@@ -15,7 +15,7 @@ You can apply a hold using the `heatmiserneo.hold_on` service. This can be used 
 If there is an existing hold on any device targeted by the service call, it is replaced by the new hold.
 
 ```yaml
-action: heatmiserneo.hold_on
+action: heatmiser_neo_test.hold_on
 data:
   hold_duration:
     hours: 0
@@ -31,7 +31,7 @@ target:
 You can release any existing hold on a NeoStat specified by entity, device or area. There are no other parameters.
 
 ```yaml
-action: heatmiserneo.hold_off
+action: heatmiser_neo_test.hold_off
 data: {}
 target:
   entity_id: climate.kitchen
@@ -41,13 +41,13 @@ target:
 
 ## Hold
 
-Setting a custom timer hold can be done using the `heatmiserneo.timer_hold_on` service.
+Setting a custom timer hold can be done using the `heatmiser_neo_test.timer_hold_on` service.
 
 - `hold_duration` - how long to hold the specified temperature. This is given in Home Assistant duration format (hh:mm e.g. `hold_duration: 01:30`) and can go up to 99:59.
 - `hold_state` - a boolean that specifies if the output should be held on or off (eg if a profile currently has the output on, it is possible to turn it off).
 
 ```yaml
-action: heatmiserneo.timer_hold_on
+action: heatmiser_neo_test.timer_hold_on
 data:
   hold_duration:
     hours: 0
@@ -76,7 +76,7 @@ The TimeClock will automatically go back to `Auto` once the duration has passed.
 
 ## Away
 
-You can control the away/holiday state of the hub (and all attached devices) using the `heatmiserneo.set_away_mode` service. There are three general use cases:
+You can control the away/holiday state of the hub (and all attached devices) using the `heatmiser_neo_test.set_away_mode` service. There are three general use cases:
 
 - Turn off away/holiday mode
 - Turn on away mode (with no end date)
@@ -85,7 +85,7 @@ You can control the away/holiday state of the hub (and all attached devices) usi
 You should target the config entry for the NeoHub. The `end` parameter is optional. It should not be supplied if `away` is `false`, and it can optionally be supplied when `away` is `true`
 
 ```
-action: heatmiserneo.set_away_mode
+action: heatmiser_neo_test.set_away_mode
 data:
   config_entry_id: 01KAE1RZ9FH56JKC9TRZ480KX1
   away: true
@@ -96,10 +96,10 @@ data:
 
 ### Rename Profile
 
-Change the name of an existing profile using the `heatmiserneo.rename_profile` action. You should target the config entry for the NeoHub.
+Change the name of an existing profile using the `heatmiser_neo_test.rename_profile` action. You should target the config entry for the NeoHub.
 
 ```
-action: heatmiserneo.rename_profile
+action: heatmiser_neo_test.rename_profile
 data:
   config_entry_id: 01KAE1RZ9FH56JKC9TRZ480KX1
   old_name: Old Profile
@@ -108,10 +108,10 @@ data:
 
 ### Delete Profile
 
-Delete an existing profile using the `heatmiserneo.delete_profile` action. You should target the config entry for the NeoHub. Note, if any devices are using the profile, they will be moved to PROFILE_0 (eg profile managed on the device itself).
+Delete an existing profile using the `heatmiser_neo_test.delete_profile` action. You should target the config entry for the NeoHub. Note, if any devices are using the profile, they will be moved to PROFILE_0 (eg profile managed on the device itself).
 
 ```
-action: heatmiserneo.delete_profile
+action: heatmiser_neo_test.delete_profile
 data:
   name: Profile Name
   config_entry_id: 01KAE1RZ9FH56JKC9TRZ480KX1
@@ -121,9 +121,9 @@ data:
 
 This action allows creating or updating a heating profile. There are three versions of it, depending on the profile format being used in the hub:
 
-- For 24HR format (same levels every day) use `heatmiserneo.create_profile_one`
-- For 5/2 Day format (different levels for weekdays vs weekends) use `heatmiserneo.create_profile_two`
-- For 7 Day format (different levels every day) use `heatmiserneo.create_profile_seven`
+- For 24HR format (same levels every day) use `heatmiser_neo_test.create_profile_one`
+- For 5/2 Day format (different levels for weekdays vs weekends) use `heatmiser_neo_test.create_profile_two`
+- For 7 Day format (different levels every day) use `heatmiser_neo_test.create_profile_seven`
 
 These have the following parameters in common:
 
@@ -143,7 +143,7 @@ These have the following parameters in common:
 You should target the config entry for the NeoHub.
 
 ```
-action: heatmiserneo.create_profile_two
+action: heatmiser_neo_test.create_profile_two
 data:
   config_entry_id: 01KAE1RZ9FH56JKC9TRZ480KX1
   name: Existing Profile
@@ -170,9 +170,9 @@ data:
 
 This action allows creating or updating a timer profile. There are three versions of it, depending on the profile format being used in the hub:
 
-- For 24HR format (same levels every day) use `heatmiserneo.create_timer_profile_one`
-- For 5/2 Day format (different levels for weekdays vs weekends) use `heatmiserneo.create_timer_profile_two`
-- For 7 Day format (different levels every day) use `heatmiserneo.create_timer_profile_seven`
+- For 24HR format (same levels every day) use `heatmiser_neo_test.create_timer_profile_one`
+- For 5/2 Day format (different levels for weekdays vs weekends) use `heatmiser_neo_test.create_timer_profile_two`
+- For 7 Day format (different levels every day) use `heatmiser_neo_test.create_timer_profile_seven`
 
 These have the following parameters in common:
 
@@ -191,7 +191,7 @@ These have the following parameters in common:
 You should target the config entry for the NeoHub.
 
 ```
-action: heatmiserneo.create_timer_profile_two
+action: heatmiser_neo_test.create_timer_profile_two
 data:
   config_entry_id: 01KAE1RZ9FH56JKC9TRZ480KX1
   name: Existing Profile
@@ -223,7 +223,7 @@ Use this action to retrieve all profiles defined in the hub. It has one optional
 You should target the config entry for the NeoHub.
 
 ```
-action: heatmiserneo.get_profile_definitions
+action: heatmiser_neo_test.get_profile_definitions
 data:
   config_entry_id: 01KAE1RZ9FH56JKC9TRZ480KX1
   friendly_mode: false
@@ -234,7 +234,7 @@ data:
 This is very similar to the hub level service, but instead you can get the definition of the profile that a particular device is using. This can be used to target an entity, device or area
 
 ```
-action: heatmiserneo.get_device_profile_definition
+action: heatmiser_neo_test.get_device_profile_definition
 data:
   entity_id: climate.kitchen
   friendly_mode: true

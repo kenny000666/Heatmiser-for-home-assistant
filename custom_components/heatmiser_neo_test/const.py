@@ -13,7 +13,7 @@ from homeassistant.components.climate import (
 )
 from homeassistant.const import UnitOfTemperature
 
-DOMAIN = "heatmiserneo"
+DOMAIN = "heatmiser_neo_test"
 
 DEFAULT_HOST = "Neo-Hub"
 DEFAULT_PORT = 4242

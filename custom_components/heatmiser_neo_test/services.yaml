@@ -4,7 +4,7 @@ hold_on:
   description: Instruct the NeoStat or NeoStats specified to 'hold' a specified temperature for a specified period of time.
   target:
     entity:
-      integration: heatmiserneo
+      integration: heatmiser_neo_test
       domain: climate
   fields:
     hold_duration: &hold_duration
@@ -30,7 +30,7 @@ hold_off:
   description: Return the NeoStat(s) to its default state (Auto or Standby).
   target:
     entity:
-      integration: heatmiserneo
+      integration: heatmiser_neo_test
       domain: climate
 timer_hold_on:
   name: Timer Hold On
@@ -44,30 +44,30 @@ timer_hold_on:
         device:
           multiple: true
           entity:
-            integration: heatmiserneo
+            integration: heatmiser_neo_test
             domain: select
           filter: &timer_device_models
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat V1
               model_id: 1-TIMER
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: Neo Plug
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir
               model_id: 7-TIMER
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir HW
               model_id: 9-TIMER
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat V2
               model_id: 12-TIMER
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir V2
               model_id: 13-TIMER
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir V2 Combo
               model_id: 15-TIMER
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat Touch
               model_id: 23-TIMER
     entity_id:
@@ -78,7 +78,7 @@ timer_hold_on:
         entity:
           multiple: true
           filter:
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               domain: select
     area_id:
       name: Area
@@ -105,7 +105,7 @@ set_away_mode:
       required: true
       selector:
         config_entry:
-          integration: heatmiserneo
+          integration: heatmiser_neo_test
     away:
       name: Away State
       description: Whether to set away on or off
@@ -132,28 +132,28 @@ get_device_profile_definition:
         device:
           multiple: true
           entity:
-            integration: heatmiserneo
+            integration: heatmiser_neo_test
             domain:
               - select
               - climate
           filter: &profile_devices
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat V1
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir HW
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat HC
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat V2
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir V2
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoAir V2 Combo
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat Pro
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               model: NeoStat Touch
     entity_id:
       name: Entity
@@ -163,7 +163,7 @@ get_device_profile_definition:
         entity:
           multiple: true
           filter:
-            - integration: heatmiserneo
+            - integration: heatmiser_neo_test
               domain:
                 - select
                 - climate

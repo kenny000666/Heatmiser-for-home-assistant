@@ -4,8 +4,8 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
-from custom_components.heatmiserneo.const import DOMAIN
-from custom_components.heatmiserneo.coordinator import HeatmiserNeoData
+from custom_components.heatmiser_neo_test.const import DOMAIN
+from custom_components.heatmiser_neo_test.coordinator import HeatmiserNeoData
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
@@ -61,8 +61,8 @@ async def service_entities(
         setattr(mock_hub, method, AsyncMock())
 
     with (
-        patch("custom_components.heatmiserneo.NeoHub", return_value=mock_hub),
-        patch("custom_components.heatmiserneo.PLATFORMS", PLATFORMS),
+        patch("custom_components.heatmiser_neo_test.NeoHub", return_value=mock_hub),
+        patch("custom_components.heatmiser_neo_test.PLATFORMS", PLATFORMS),
     ):
         assert await hass.config_entries.async_setup(config_entry.entry_id)
         await hass.async_block_till_done()
@@ -163,7 +163,7 @@ async def test_timer_hold_on(
 ) -> None:
     """Test timer hold dispatch and normalized duration."""
     with patch(
-        "custom_components.heatmiserneo.select.set_timer_override",
+        "custom_components.heatmiser_neo_test.select.set_timer_override",
         new_callable=AsyncMock,
     ) as set_timer_override:
         await call_service(
